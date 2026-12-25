@@ -1,6 +1,6 @@
 # VitaSeeker 救援机器人 · 履带平台与多传感器提示
 
-[![Offline checks](https://github.com/202341052062/vitaseeker/actions/workflows/check.yml/badge.svg)](https://github.com/202341052062/vitaseeker/actions/workflows/check.yml)　[项目图片与介绍](https://wangnan-robotics.partedtomato.chatgpt.site/#project-vitaseeker) · [全部项目](https://github.com/202341052062/robotics-portfolio)
+[![Offline checks](https://github.com/202341052062/vitaseeker/actions/workflows/check.yml/badge.svg)](https://github.com/202341052062/vitaseeker/actions/workflows/check.yml)　[项目图片与介绍](https://202341052062.github.io/robotics-portfolio/#project-vitaseeker) · [全部项目](https://github.com/202341052062/robotics-portfolio)
 
 **省级大创主持人**　摆臂履带 / 毫米波雷达 / 声源定位 / 多传感器融合
 

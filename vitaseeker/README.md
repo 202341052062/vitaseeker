@@ -2,7 +2,7 @@
 
 **省级大创项目主持人 · 感知方案与融合判定 · 2026 年 6 月结题**
 
-[多图展示](../README.md) · [个人作品集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-vitaseeker)
+[多图展示](../README.md) · [个人作品集](https://202341052062.github.io/robotics-portfolio/#project-vitaseeker)
 
 遮挡会降低视觉可用性，强噪声也会让声源定位不稳定。研究方案由 ESP32-S3 汇总视觉、毫米波雷达与麦克风阵列信息。把传感器有效性、融合置信度和连续性分开检查，可以明确解释一次候选提示为什么被拒绝。
 
