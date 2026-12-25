@@ -1,5 +1,5 @@
 """作品集整理阶段新增。人工标注的合成流，按帧与按片段分别计数。"""
-from .timeline import Timeline
+from .timeline import OutOfOrder, Timeline
 
 PAIR = ('vision', 'radar')
 # Arrival order: receiver time in ms, episode, truth, confidence, sources.
@@ -34,20 +34,29 @@ def confusion(pairs):
                  ((True, True), (False, True), (True, False), (False, False)))
 
 
-def evaluate(window):
+def evaluate(window, samples=SAMPLES):
+    """Evaluate one continuous stream. Each episode has a unique, consistent label."""
     timeline = Timeline(window=window)
     frames, rejected = [], []
     episodes = {}
-    for ms, name, truth, score, sources in SAMPLES:
+    previous = None
+    for ms, name, truth, score, sources in samples:
         try:
             alert = timeline.update(ms, score, sources)
-        except ValueError:
-            if timeline.last is None or ms > timeline.last:
-                raise
+        except OutOfOrder:
             rejected.append(ms)
             continue
+        if not isinstance(name, str) or not name.strip() or type(truth) is not bool:
+            raise ValueError('expected an episode name and boolean label')
+        if name != previous:
+            if name in episodes:
+                raise ValueError('episode name reused across separate intervals')
+            episodes[name] = dict(truth=truth, start=ms, first=None)
+            previous = name
+        item = episodes[name]
+        if item['truth'] != truth:
+            raise ValueError('inconsistent episode label')
         frames.append((truth, alert))
-        item = episodes.setdefault(name, dict(truth=truth, start=ms, first=None))
         if alert and item['first'] is None:
             item['first'] = ms
     events = confusion((e['truth'], e['first'] is not None) for e in episodes.values())

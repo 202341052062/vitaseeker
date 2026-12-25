@@ -1,6 +1,10 @@
 from .replay import Gate
 
 
+class OutOfOrder(ValueError):
+    """Duplicate or late packet on an otherwise valid receiver clock."""
+
+
 class Timeline:
     # Time is measured on the receiving host in integer milliseconds.
     # 作品集整理阶段新增。断帧和手动重置都沿用所选窗口。
@@ -21,7 +25,7 @@ class Timeline:
         if self.last is not None:
             delta = now - self.last
             if delta <= 0:
-                raise ValueError('duplicate or late packet')
+                raise OutOfOrder('duplicate or late packet')
             if delta > self.limit:
                 self.gate = Gate(window=self.window)
         self.last = now

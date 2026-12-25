@@ -1,18 +1,23 @@
-"""Offline example with synthetic inputs."""
-from vitaseeker.timeline import Timeline
+"""Synthetic inputs only. The original coordinate line has no sample times."""
+from vitaseeker.samples import SampleTimeline
 from vitaseeker.cadence import trace
 
 
 def main():
-    for times in ([0, 100, 200, 300, 400], [0, 100, 400, 500, 600]):
-        gate = Timeline()
-        triggers = [t for t in times if gate.update(t, 0.83, ['vision', 'radar'])]
-        print('VitaSeeker | timestamps:', times, '| first indication (ms):', triggers[0])
+    print('模拟视觉和雷达同时有效，分数固定为 0.83，连续三帧才提示。')
+    for times in ([0, 100, 200, 300, 400], [0, 100, 400, 500, 600], [0, 600, 1200]):
+        rows = list(trace(times))
+        first = next((f'{t} ms' for t, _, alert in rows if alert), '未触发')
+        print(f'到达时间 {times} ms，连续计数 {[n for _, n, _ in rows]}，首次提示 {first}。')
 
-    for period in (100, 600):
-        streak = [count for _, count, _ in trace((0, period, 2*period))]
-        print('VitaSeeker | period (ms):', period, '| gap limit: 150 | streak:', streak)
+    print('固定在 0、100、200 ms 收包，比较两种雷达采样情况。')
+    for label, stamps in [('每次更新', (0, 100, 200)), ('重复首条', (0, 0, 0))]:
+        gate = SampleTimeline(max_age_ms=300)
+        for now, stamp in zip((0, 100, 200), stamps):
+            alert = gate.update(now, .83, {'camera': now, 'radar': stamp})
+        print(f'雷达{label}，采样时间 {stamps} ms，第三次收包时'
+              + ('发出提示。' if alert else '未触发。'))
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

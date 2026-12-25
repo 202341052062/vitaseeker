@@ -30,3 +30,17 @@ class WindowTests(unittest.TestCase):
         for bad in (0, -1, 1.0, True, '3', None):
             with self.assertRaises(ValueError):
                 Timeline(window=bad)
+
+    def test_invalid_clock_is_not_a_late_packet(self):
+        first = (100, 'stable', True, .83, PAIR)
+        for bad in (-1, True, 1.5, None):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                evaluate(1, [first, (bad, 'stable', True, .83, PAIR)])
+
+    def test_episode_identity_and_truth(self):
+        first = (100, 'stable', True, .83, PAIR)
+        for tail in ([(200, 'stable', False, .83, PAIR)],
+                     [(200, 'noise', False, .2, PAIR), (300, 'stable', True, .83, PAIR)],
+                     [(200, 'unknown', 1, .83, PAIR)]):
+            with self.subTest(tail=tail), self.assertRaises(ValueError):
+                evaluate(1, [first, *tail])
